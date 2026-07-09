@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dev Kumar | Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio for Dev Kumar, a senior software engineer focused on distributed systems, real-time data streaming, CDC connectors, Kafka pipelines, and cloud data infrastructure."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/cdc-replication-hero.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="stream-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Dev Kumar home">
+        <span class="brand-mark">DK</span>
+        <span class="brand-name">Dev Kumar</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#data-plane">Data plane</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Distributed systems / CDC / real-time streaming</p>
+          <h1>Replication systems built for fresh data and calm operations.</h1>
+          <p class="hero-lede">
+            I build high-volume streaming platforms where source changes move through reliable workers,
+            schema-aware buffers, and observable writers with latency, uptime, and customer trust in view.
+          </p>
+          <div class="dynamic-line" aria-live="polite">
+            <span>Current build energy</span>
+            <strong id="typewriter"></strong>
+          </div>
+          <div class="hero-actions" aria-label="Contact links">
+            <a class="button primary" href="mailto:devkumar.dklv@gmail.com">Email Dev</a>
+            <a class="button ghost" href="https://github.com/devthedevil" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="button ghost" href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">LeetCode</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Real-time CDC replication platform visual">
+          <img src="assets/cdc-replication-hero.png" alt="Dark data replication pipeline with sources, stream buffers, workers, and destinations" />
+          <div class="hero-chip chip-a">CDC readers</div>
+          <div class="hero-chip chip-b">spill-to-disk buffers</div>
+          <div class="hero-chip chip-c">idempotent writers</div>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Impact metrics">
+        <article>
+          <strong><span class="metric-number" data-count="800">0</span><span class="metric-unit">ms</span></strong>
+          <p>p95 data latency target delivered</p>
+        </article>
+        <article>
+          <strong><span class="metric-number" data-count="99">0</span><span class="metric-unit">.99%</span></strong>
+          <p>uptime on enterprise data platforms</p>
+        </article>
+        <article>
+          <strong><span class="metric-number" data-count="45">0</span><span class="metric-unit">%</span></strong>
+          <p>lower ingestion memory footprint</p>
+        </article>
+        <article>
+          <strong><span class="metric-number" data-count="70">0</span><span class="metric-unit">%</span></strong>
+          <p>faster infrastructure provisioning</p>
+        </article>
+      </section>
+
+      <section id="data-plane" class="section-band reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Data plane</p>
+          <h2>From source log to destination merge, every stage has a job.</h2>
+          <p>
+            I like systems that expose their mechanics: where backfills can run beside CDC, schema changes are
+            visible before they become incidents, and workers degrade predictably instead of surprising customers.
+          </p>
+        </div>
+
+        <div class="architecture-grid">
+          <div class="pipeline-diagram" aria-label="CDC replication data plane diagram">
+            <svg viewBox="0 0 980 520" role="img" aria-labelledby="diagram-title diagram-desc">
+              <title id="diagram-title">CDC replication data plane</title>
+              <desc id="diagram-desc">
+                Source databases flow through CDC readers, stream buffers, worker pools, schema checks,
+                merge writers, destinations, and observability.
+              </desc>
+              <defs>
+                <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#62f7df" />
+                  <stop offset="45%" stop-color="#8c7dff" />
+                  <stop offset="100%" stop-color="#ffb45f" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path class="flow-line line-main" d="M105 170 C220 126, 300 150, 392 210 S580 294, 730 220 S845 176, 910 212" />
+              <path class="flow-line line-alt" d="M105 350 C232 420, 315 365, 405 312 S592 208, 730 316 S845 400, 910 340" />
+              <path class="flow-line line-backfill" d="M158 260 C300 260, 405 395, 543 390 S735 390, 850 288" />
+
+              <g class="node source" transform="translate(36 122)">
+                <rect width="150" height="96" rx="8" />
+                <text x="75" y="38">Source DB</text>
+                <text x="75" y="64">logs, rows</text>
+              </g>
+              <g class="node" transform="translate(242 122)">
+                <rect width="160" height="96" rx="8" />
+                <text x="80" y="38">CDC reader</text>
+                <text x="80" y="64">ordering</text>
+              </g>
+              <g class="node core" transform="translate(430 194)">
+                <rect width="180" height="118" rx="8" />
+                <text x="90" y="43">Stream buffer</text>
+                <text x="90" y="70">memory + disk</text>
+              </g>
+              <g class="node" transform="translate(655 122)">
+                <rect width="170" height="96" rx="8" />
+                <text x="85" y="38">Worker pool</text>
+                <text x="85" y="64">retries, DLQ</text>
+              </g>
+              <g class="node target" transform="translate(800 284)">
+                <rect width="150" height="96" rx="8" />
+                <text x="75" y="38">Destination</text>
+                <text x="75" y="64">merge write</text>
+              </g>
+              <g class="node" transform="translate(236 324)">
+                <rect width="175" height="96" rx="8" />
+                <text x="87" y="38">Backfill lane</text>
+                <text x="87" y="64">parallel copy</text>
+              </g>
+              <g class="node check" transform="translate(606 330)">
+                <rect width="166" height="90" rx="8" />
+                <text x="83" y="35">Schema check</text>
+                <text x="83" y="61">alerts</text>
+              </g>
+              <g class="observability">
+                <rect x="345" y="36" width="308" height="74" rx="8" />
+                <text x="499" y="66">latency, lag, errors, throughput</text>
+                <text x="499" y="91">operational visibility</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="system-notes">
+            <article>
+              <span>01</span>
+              <h3>Make freshness measurable</h3>
+              <p>Latency, lag, retry volume, and end-to-end correctness should be visible enough for teams to reason about.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Respect hot paths</h3>
+              <p>Worker pools, virtual memory tradeoffs, disk spill, and batching choices decide whether traffic spikes feel routine.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Ship tools customers can trust</h3>
+              <p>Good replication work includes schema alerts, dead-letter paths, safe rollbacks, and dashboards that explain what changed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band craft-section reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Engineering texture</p>
+          <h2>The satisfying part is turning movement into reliability.</h2>
+          <p>
+            Data systems are alive: queues grow, schemas drift, indexes fall behind, customers ask sharper
+            questions, and the product has to keep its promises. I enjoy the discipline of making every layer
+            explain itself under pressure.
+          </p>
+        </div>
+        <div class="craft-grid">
+          <article>
+            <strong>Trace the full trip</strong>
+            <p>Follow a change from source log to destination row, then make each failure mode observable.</p>
+          </article>
+          <article>
+            <strong>Design for recovery</strong>
+            <p>Retries, context cancellation, DLQs, and rollback-friendly releases are part of the product surface.</p>
+          </article>
+          <article>
+            <strong>Work across the stack</strong>
+            <p>Backend APIs, Terraform modules, Helm releases, React dashboards, and customer feedback all inform the system.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" class="section-band reveal">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Distributed systems, streaming pipelines, and customer-facing infrastructure.</h2>
+        </div>
+        <div id="experience-list" class="experience-list"></div>
+      </section>
+
+      <section id="projects" class="section-band reveal">
+        <div class="section-heading projects-heading">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2>Proof across streams, systems, cloud, and full-stack delivery.</h2>
+          </div>
+          <div class="filter-bar" aria-label="Project filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="streaming">Streaming</button>
+            <button class="filter-button" type="button" data-filter="systems">Systems</button>
+            <button class="filter-button" type="button" data-filter="agents">Agents</button>
+            <button class="filter-button" type="button" data-filter="apps">Apps</button>
+          </div>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section id="contact" class="section-band contact-section reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Ready to build streaming infrastructure that customers barely have to think about.</h2>
+          <p>
+            I am interested in real-time data products where correctness, latency, ergonomics, and operational
+            clarity all matter at once.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a href="mailto:devkumar.dklv@gmail.com">devkumar.dklv@gmail.com</a>
+          <a href="tel:+13125328223">+1-312-532-8223</a>
+          <a href="https://github.com/devthedevil" target="_blank" rel="noreferrer">github.com/devthedevil</a>
+          <a href="https://leetcode.com/u/dev_kumar_dklv/" target="_blank" rel="noreferrer">leetcode.com/u/dev_kumar_dklv</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
