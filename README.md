@@ -21,4 +21,4 @@ Static GitHub Pages portfolio for the `_dev_Artie_SrSoftwareEngineer` resume.
 
 ## Live Site
 
-GitHub Pages URL will be added after deployment.
+https://dsp25scm14k.github.io/_dev_Artie_SrSoftwareEngineer/
